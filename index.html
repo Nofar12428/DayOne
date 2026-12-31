@@ -24,7 +24,9 @@ button:focus-visible{outline:3px solid #e97951;outline-offset:3px}
 #welcome ul{list-style:none;margin:0 0 clamp(24px,5.5svh,44px);padding:0;display:grid;gap:13px}
 #welcome li{display:flex;gap:12px;align-items:center;color:#eef2f8}#welcome li .icon{color:#f7b49b}
 #welcome .primary{background:var(--coral);color:#22334f}
-.pass{position:absolute;z-index:-1;top:-12px;left:14px;width:clamp(68px,24%,112px);transform:rotate(5deg);transform-origin:50% 0;stroke:var(--ink)}
+.pass{position:absolute;z-index:-1;top:-26px;left:14px;width:clamp(68px,24%,112px);transform:rotate(5deg);transform-origin:50% 0;stroke:var(--ink)}
+.pass{animation:swing 3.6s ease-in-out .15s backwards}
+@keyframes swing{0%{transform:rotate(10.5deg)}22%{transform:rotate(0deg)}42%{transform:rotate(8.5deg)}60%{transform:rotate(2.8deg)}76%{transform:rotate(6.2deg)}90%{transform:rotate(4.6deg)}100%{transform:rotate(5deg)}}
 .pass path:first-of-type{fill:var(--coral)}.pass circle:first-of-type{fill:#fbd9cc}
 
 #app{flex:auto;display:flex;flex-direction:column}
@@ -36,8 +38,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
 #task>svg{width:100%;max-width:380px;height:clamp(104px,23svh,220px);direction:ltr;flex:none}
 article{width:100%;max-width:460px}
 .top{display:flex;align-items:baseline;justify-content:space-between;padding:0 14px}
-#task h1{font-size:27px;color:var(--dark)}.top span{color:#5d6b84;font-size:15px}
-.wish{padding:4px 14px 0;color:#1c6e59;font-size:17px}
+#task h1{font-size:27px;color:var(--dark)}.top>*{white-space:nowrap}.top span{color:#5d6b84;font-size:15px}
+.detail{animation:appear .25s ease-out}
+@keyframes appear{from{opacity:0}}
 ol{list-style:none;margin:12px 0 0;padding:0}
 .item{position:relative;padding:4px 14px;border-radius:16px}
 .item:not(:last-child)::after{content:"";position:absolute;right:33px;top:46px;bottom:-6px;width:2px;background:#cbd6e4}
@@ -47,7 +50,8 @@ ol{list-style:none;margin:12px 0 0;padding:0}
 .item>button{width:100%;justify-content:flex-start;gap:13px;font-weight:400;font-size:17px;color:#4a5a75;text-align:right;min-height:48px}
 .item i{width:40px;height:40px;border-radius:50%;background:#fff;border:1.5px solid #cbd6e4;display:grid;place-items:center;flex:none;color:#6c7d98;position:relative;z-index:1}
 .item i .icon{width:20px;height:20px}
-.item.on>button{font-weight:600;font-size:21px;color:var(--dark);cursor:default}
+.item.on>button{font-weight:600;font-size:21px;color:var(--dark)}
+.item.on .chev{transform:rotate(180deg)}
 .item.on i{background:var(--ink);border-color:var(--ink);color:#fff}
 .item.done i{background:#dff0ea;border-color:#dff0ea;color:#1c6e59}
 .detail{padding-right:53px;position:relative}
@@ -84,7 +88,7 @@ header{padding:18px max(36px,calc((100% - 1080px)/2))}
 #task{flex-direction:row-reverse;justify-content:center;gap:6%;padding:24px 40px}
 #task>svg{height:auto;max-width:540px;flex:0 1 540px}article{flex:0 1 470px}
 #task h1{font-size:34px}.top span{font-size:16px}ol{margin-top:18px}
-.item.on{padding:16px 18px 22px;margin:8px 0}.item{padding:6px 18px}.top,.wish{padding-inline:18px}
+.item.on{padding:16px 18px 22px;margin:8px 0}.item{padding:6px 18px}.top{padding-inline:18px}article{min-height:424px}
 .item:not(:last-child)::after{right:39px;top:52px}.item.on:not(:last-child)::after{top:64px}
 .item i{width:44px;height:44px}.item>button{font-size:18px}.item.on>button{font-size:23px}
 .detail{padding-right:57px}.detail p{font-size:17px}.item>.link{left:58px;top:8px}
@@ -94,8 +98,10 @@ header{padding:18px max(36px,calc((100% - 1080px)/2))}
 @media(min-width:800px) and (max-height:620px){#welcome{padding-block:20px}#welcome h1{font-size:44px}#welcome ul{gap:9px;margin-bottom:20px}#welcome p{margin:12px 0 16px}header{padding-block:8px}#task{padding-block:8px}#task>svg{max-width:430px}#task h1{font-size:28px}ol{margin-top:8px}}
 @media(max-height:600px) and (max-width:799px){header{padding-block:6px}#task{padding-bottom:14px}#task>svg{height:92px}ol{margin-top:4px}.actions{margin-top:9px}.item.on{padding-block:8px 13px}}
 @media(max-width:430px){.card>button{padding-inline:14px;gap:10px;font-size:18px}.card>div{padding-inline:14px}.pic{width:64px;height:46px}}
+@media(min-width:800px) and (max-width:1050px){#task h1{font-size:27px}}
+@media(max-width:350px){#task h1{font-size:22px}}
 @media(max-width:340px){.card>button{font-size:17px}.pic{width:54px}.item.on>button{font-size:19px}.detail{padding-right:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* shown only where scripts do not run, such as an iPhone file preview */
 #plain{width:min(560px,100%);min-height:100svh;background:#fff;color:#2c3d5c}
@@ -116,11 +122,14 @@ header{padding:18px max(36px,calc((100% - 1080px)/2))}
 <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
 <symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
 <symbol id="headset" viewBox="0 0 24 24"><path d="M3 16v-5a9 9 0 0 1 18 0v6q0 5-9 5M3 11h4v7H4q-1 0-1-2m18-5h-4v7h4"/></symbol>
-<circle id="sun" cx="331" cy="104" r="61" fill="#f9cdb9" stroke="none"/>
 <g id="laptop"><path stroke="none" fill="#c8d9eb" d="m22 278 254-29 101 23-170 30Z"/><path fill="#dbe6f3" d="M116 262 68 109q-3-10 8-9l181 17q8 1 11 8l39 120 68 19v6l-164 28-91-27Z"/><path fill="#fcfcff" d="m122 254-46-147 184 17 41 118Z"/><path fill="#f9fbff" d="m116 261 192-16 67 19-165 28Z"/><path stroke-width="1.2" fill="#d7e3f2" d="m151 262 153-14 38 11-151 16Z"/><path stroke-width="1" d="m202 279 51-6 20 5-51 7zM132 269l19 6M162 265l150-14m-139 17 149-14m-138 17 149-14"/></g>
-<g id="badgeArt"><path stroke="none" fill="#c8d9eb" d="M61 276q118-28 309-4-124 21-309 4"/><g transform="rotate(-10 213 164)"><path d="m207 106-57-86h19l51 81 54-81h19l-66 90Z" fill="#f4a486"/><rect x="132" y="94" width="167" height="177" rx="16" fill="white"/><rect x="192" y="88" width="46" height="19" rx="5" fill="#e0eaf5"/><circle cx="215" cy="156" r="24" fill="#e4edf6"/><path fill="#d6e4f3" d="M169 219q6-59 46-37 41-20 46 37Z"/><path d="M179 235h72m-52 12h32"/></g></g>
+<clipPath id="inCircle"><circle cx="212" cy="148" r="130"/></clipPath>
+<g id="badgeArt"><g clip-path="url(#inCircle)"><g transform="translate(134 22) scale(.77) rotate(5 100 0)"><path fill="#f4a486" d="M44-34h27l37 156H91ZM129-34h27l-47 156H92Z"/></g></g>
+<g transform="translate(134 22) scale(.77) rotate(5 100 0)"><rect x="91" y="118" width="18" height="24" rx="5" fill="#fff"/><rect x="28" y="138" width="144" height="204" rx="16" fill="#fffdfd"/><rect x="82" y="150" width="36" height="9" rx="4.5" fill="#e4ecf6"/><circle cx="100" cy="218" r="37" fill="#fbd9cc" stroke="none"/><circle cx="100" cy="207" r="13" fill="#fffdfd"/><path fill="#fffdfd" d="M75 245c2-29 48-29 50 0q-25 20-50 0Z"/><path d="M66 282h68M78 300h44" stroke-width="5" stroke="#b4c2d8"/></g></g>
+<g id="bubble"><path fill="#fff" d="M262 34h92q16 0 16 16v62q0 16-16 16h-38l-20 20v-20h-34q-16 0-16-16V50q0-16 16-16Z"/><circle cx="308" cy="81" r="33" fill="#fbd9cc" stroke="none"/><circle cx="308" cy="71" r="12" fill="#fffdfd"/><path fill="#fffdfd" d="M285 105c2-27 44-27 46 0q-23 18-46 0Z"/></g>
+<g id="openLock"><path d="M181.7 175.5L173.4 150.3L173.4 150.3L172.4 146.2L172.4 142.4L173.2 139.0L174.8 136.3L177.2 134.4L180.1 133.3L183.5 133.1L187.2 133.8L190.9 135.3L194.6 137.7L197.9 140.6L200.9 144.1L203.3 148.0L205.0 151.9L207.5 159.6" stroke-width="5.5"/><path d="M216.3 176.2L217.8 176.5L219.3 177.2L220.7 178.2L222.0 179.5L223.1 181.1L223.8 182.7L233.7 212.1L234.1 213.8L234.1 215.3L233.7 216.7L233.0 217.8L231.9 218.4L230.6 218.7L192.8 219.9L191.2 219.7L189.5 219.1L188.0 218.0L186.6 216.6L185.4 215.0L184.7 213.2L174.4 182.0L174.1 180.3L174.1 178.6L174.6 177.3L175.5 176.2L176.7 175.6L178.2 175.4Z" fill="#f4a486"/><path d="M207.4 193.5L207.6 195.2L207.3 196.7L206.4 197.7L205.1 198.0L203.5 197.7L201.9 196.7L200.6 195.2L199.7 193.5L199.5 191.8L199.8 190.4L200.7 189.4L202.1 189.1L203.7 189.4L205.2 190.4L206.5 191.8L207.4 193.5Z" fill="#2c4366" stroke="none"/><path d="M204.7 196.8L207.7 206.0" stroke-width="3"/></g>
 <g id="box"><path fill="#d0dfed" stroke="none" d="m55 266 190-41 149 39-171 31Z"/><path fill="#fff" d="M108 148 218 115 333 146v105l-112 35-113-30Z"/><path fill="#dce8f5" d="m221 286 112-35V146l-112 34Z"/><path fill="#fff1e9" d="m108 148-36 35 112 32 37-35 38 36 110-34-36-36-112 34Z"/><path fill="#fff" d="M108 148 89 104l107-31 22 42 23-40 110 31-18 40-115-31Z"/></g>
-<g id="screenLock" transform="translate(154 133) skewX(16)"><rect width="67" height="72" rx="8" fill="#ebf2fa"/><path d="M18 31v-6a15 15 0 0 1 30 0v6"/><rect x="11" y="31" width="45" height="30" rx="5" fill="#f9cdb9"/><path d="M33 43v7" stroke-width="4"/></g>
+<g id="screenLock"><path d="M181.7 175.5L176.9 160.9L176.9 160.9L175.9 156.8L175.8 152.9L176.6 149.5L178.2 146.8L180.6 144.8L183.5 143.6L186.9 143.4L190.6 144.0L194.3 145.6L198.0 147.9L201.3 150.8L204.3 154.3L206.7 158.1L208.4 162.1L213.1 176.2" stroke-width="5.5"/><path d="M216.3 176.2L217.8 176.5L219.3 177.2L220.7 178.2L222.0 179.5L223.1 181.1L223.8 182.7L233.7 212.1L234.1 213.8L234.1 215.3L233.7 216.7L233.0 217.8L231.9 218.4L230.6 218.7L192.8 219.9L191.2 219.7L189.5 219.1L188.0 218.0L186.6 216.6L185.4 215.0L184.7 213.2L174.4 182.0L174.1 180.3L174.1 178.6L174.6 177.3L175.5 176.2L176.7 175.6L178.2 175.4Z" fill="#f4a486"/><path d="M207.4 193.5L207.6 195.2L207.3 196.7L206.4 197.7L205.1 198.0L203.5 197.7L201.9 196.7L200.6 195.2L199.7 193.5L199.5 191.8L199.8 190.4L200.7 189.4L202.1 189.1L203.7 189.4L205.2 190.4L206.5 191.8L207.4 193.5Z" fill="#2c4366" stroke="none"/><path d="M204.7 196.8L207.7 206.0" stroke-width="3"/></g>
 </defs></svg>
 <section id="plain">
 <div><h1>היום הראשון שלכם במשרד</h1><p>כל מה שצריך כדי להתחיל.</p></div>
@@ -143,7 +152,7 @@ header{padding:18px max(36px,calc((100% - 1080px)/2))}
 </ul>
 <button class="primary" id="enter">למשימות שלי</button></div>
 <svg class="pass" aria-hidden="true" viewBox="0 0 200 360" fill="none" stroke="#4c607f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-<path fill="#dae1ec" d="M58 0h17l31 122H94ZM125 0h17l-36 122H94Z"/>
+<path fill="#dae1ec" d="M48-14h25l34 136H92ZM127-14h25l-44 136H93Z"/>
 <rect x="91" y="118" width="18" height="24" rx="5" fill="#fff"/>
 <rect x="28" y="138" width="144" height="204" rx="16" fill="#fffdfd"/>
 <rect x="82" y="150" width="36" height="9" rx="4.5" fill="#ecf0f6"/>
@@ -155,8 +164,8 @@ header{padding:18px max(36px,calc((100% - 1080px)/2))}
 <div id="app">
 <header><button class="brand" aria-label="day one, חזרה לפתיחה"><svg viewBox="0 0 32 38" aria-hidden="true"><use href="#pin"/></svg>day one</button><button class="help"><svg class="icon" aria-hidden="true"><use href="#headset"/></svg>תמיכה וסיוע</button></header>
 <section id="task">
-<svg viewBox="10 14 410 290" fill="none" stroke="#2c4366" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><use href="#sun"/><g id="art"></g></svg>
-<article><div class="top"><h1 tabindex="-1"></h1><span role="status"></span></div><p class="wish" hidden>יום ראשון מוצלח!</p><ol></ol></article>
+<svg viewBox="10 14 410 290" fill="none" stroke="#2c4366" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="212" cy="148" r="130" fill="#d9e5f3" stroke="none"/><g id="art"></g></svg>
+<article><div class="top"><h1 tabindex="-1"></h1><span role="status"></span></div><ol></ol></article>
 </section>
 <section id="support"><div>
 <h1 tabindex="-1">תמיכה וסיוע</h1><p>בחרו את נושא הפנייה לקבלת מידע על הגורם המטפל.</p>
@@ -181,9 +190,9 @@ const save=()=>{try{localStorage.dayOnePath=JSON.stringify(done)}catch{}};
 const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
 const use=id=>'<use href="#'+id+'"/>';
 const onScreen={
-laptop:'',
-login:'<use href="#screenLock"/>',
-success:'<circle cx="188" cy="174" r="31" stroke="none" fill="#27866f"/><path d="m171 173 13 13 23-26" stroke="white" stroke-width="5"/>'
+laptop:use('bubble'),
+login:use('screenLock'),
+success:use('openLock')
 };
 const art=type=>type==='badgeArt'?use(type):use('laptop')+onScreen[type];
 const chevron='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -201,15 +210,14 @@ scrollTo(0,0)
 function task(i){
 now=i;show('task');
 const count=done.filter(Boolean).length,all=count===3;
-$('#task h1').textContent=all?'השלמתם את המשימות':'המשימות שלי';
+$('#task h1').textContent=all?'כל המשימות הושלמו':'המשימות שלי';
 $('.top span').textContent=count+' מתוך 3';
-$('.wish').hidden=!all;
-$('#art').innerHTML=art(i<0?'success':steps[i][4]);
+if(i>=0||all)$('#art').innerHTML=art(i<0?'success':steps[i][4]); // closing a task keeps its drawing
 $('ol').replaceChildren(...steps.map(([,title,text,sign,,problem],n)=>{
 const item=document.createElement('li'),on=n===i,ask=()=>support(n===2?0:1);
 item.className='item'+(done[n]?' done':'')+(on?' on':'');
-item.innerHTML='<button><i>'+icon(done[n]?'tick':sign)+'</i>'+title+(on?'':chevron)+'</button>';
-item.firstChild.onclick=()=>{if(!on){task(n);focusOpen()}};
+item.innerHTML='<button><i>'+icon(done[n]?'tick':sign)+'</i>'+title+chevron+'</button>';
+item.firstChild.onclick=()=>{task(on?-1:n);document.querySelectorAll('.item>button:first-child')[n].focus({preventScroll:true})};
 item.firstChild.setAttribute('aria-expanded',on);
 if(done[n])item.firstChild.setAttribute('aria-label',title+', בוצע');
 if(on){
