@@ -282,7 +282,7 @@ header,#home,#support{padding-inline:max(36px,calc((100% - 880px)/2))}
 <script>
 const $=s=>document.querySelector(s), art=id=>'<svg aria-hidden="true" class="art" viewBox="0 0 24 24"><use href="#'+id+'"/></svg>';
 const tasks=[['badge','קבלת תג הכניסה','גשו לדלפק הקבלה ואספו את תג הכניסה למשרד.'],['pc','קבלת המחשב','צרו קשר עם החונכ.ת דרך הפרטים שנמסרו לכם.'],['lock','התחברות למחשב','הדליקו את המחשב והתחברו.']];
-const issues=[['lock','קשיי התחברות למחשב','tech','פונים לצוות ה־IT','הצוות יושב בקומה 2, בחדר 204. אם מופיעה הודעת שגיאה, ציינו מה כתוב בה.'],['box','ציוד חסר','mentor','פונים לחונכ.ת','צרו קשר דרך הפרטים שנמסרו לכם, וציינו איזה ציוד חסר.']];
+const issues=[['lock','קשיי התחברות למחשב','tech','פונים לצוות ה־IT','הצוות יושב בקומה 2, בחדר 204. אם מופיעה הודעת שגיאה, ציינו מה כתוב בה.'],['box','חוסר בציוד','mentor','פונים לחונכ.ת','צרו קשר דרך הפרטים שנמסרו לכם, וציינו איזה ציוד חסר.']];
 let done=[false,false,false],help=false;
 function saveProgress(){
 try{localStorage.dayOneSteps=JSON.stringify(done)}catch{}
@@ -290,7 +290,6 @@ try{localStorage.dayOneSteps=JSON.stringify(done)}catch{}
 try{let data=JSON.parse(localStorage.dayOneSteps);if(data?.length===3&&Array.isArray(data))done=data.map(Boolean)}catch{}
 
 let active=done.indexOf(false),origin=null;
-const titles=['קיבלתי תג','קיבלתי מחשב','התחברתי'];
 function focusRow(i){
 const b=i<0?$('#congrats'):$('#task'+i);
 b.focus({preventScroll:true});reveal(i<0?b:$('#detail'+i))
@@ -298,7 +297,7 @@ b.focus({preventScroll:true});reveal(i<0?b:$('#detail'+i))
 $('#congrats').tabIndex=-1;
 tasks.forEach(([icon,title,body],i)=>{
 const row=document.createElement('div');
-row.innerHTML='<button id="task'+i+'" aria-controls="detail'+i+'">'+art(icon)+'<strong><span class="num">'+(i+1)+'.</span> '+title+'</strong><span class="tick" aria-label="הושלם">✓</span><span class="indicator" aria-hidden="true"></span></button><div class="detail" id="detail'+i+'"><p>'+body+'</p><div class="options"><button class="confirm"></button>'+(i?'<button class="assist">'+(i===1?'חסר לי ציוד':'לא הצלחתי')+'</button>':'')+'</div></div>';
+row.innerHTML='<button id="task'+i+'" aria-controls="detail'+i+'">'+art(icon)+'<strong><span class="num">'+(i+1)+'.</span> '+title+'</strong><span class="tick" aria-label="הושלם">✓</span><span class="indicator" aria-hidden="true"></span></button><div class="detail" id="detail'+i+'"><p>'+body+'</p><div class="options"><button class="confirm"></button>'+(i?'<button class="assist">'+(i===1?'חוסר בציוד':'קשיי התחברות')+'</button>':'')+'</div></div>';
 row.firstChild.onclick=()=>{active=active===i?-1:i;draw();if(active===i)reveal($('#detail'+i))};
 row.querySelector('.confirm').onclick=()=>{
 done[i]=!done[i];active=done[i]?done.indexOf(false):i;
@@ -330,7 +329,7 @@ const show=done[1]&&active!==1;
 r.classList.toggle('gear-closed',show);
 r.querySelector('.shortcut').hidden=!show;
 }
-$('#detail'+i+' .confirm').textContent=done[i]?'ביטול סימון':titles[i];
+$('#detail'+i+' .confirm').textContent=done[i]?'ביטול סימון':'בוצע';
 });
 $('#congrats').hidden=count!==tasks.length;
 }
